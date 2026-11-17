@@ -1,7 +1,7 @@
 package br.com.felipe.digitalwallet.infrastructure.persistence.adapter;
 
 import br.com.felipe.digitalwallet.core.application.port.out.UsuarioRepository;
-import br.com.felipe.digitalwallet.core.domain.Usuario;
+import br.com.felipe.digitalwallet.core.domain.entity.Usuario;
 import br.com.felipe.digitalwallet.infrastructure.persistence.entity.UsuarioJpaEntity;
 import br.com.felipe.digitalwallet.infrastructure.persistence.mapper.UsuarioPersistenceMapper;
 import br.com.felipe.digitalwallet.infrastructure.persistence.repository.UsuarioJpaRepository;

@@ -4,7 +4,7 @@ import br.com.felipe.digitalwallet.core.application.port.out.SenhaHasher;
 import br.com.felipe.digitalwallet.core.application.port.out.UsuarioRepository;
 import br.com.felipe.digitalwallet.core.application.comand.CadastrarUsuarioCommand;
 import br.com.felipe.digitalwallet.core.application.usecase.CadastrarUsuarioUseCase;
-import br.com.felipe.digitalwallet.core.domain.Usuario;
+import br.com.felipe.digitalwallet.core.domain.entity.Usuario;
 
 import java.time.LocalDate;
 import java.util.Locale;

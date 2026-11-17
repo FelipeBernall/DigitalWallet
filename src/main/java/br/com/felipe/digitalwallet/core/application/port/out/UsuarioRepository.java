@@ -1,6 +1,6 @@
 package br.com.felipe.digitalwallet.core.application.port.out;
 
-import br.com.felipe.digitalwallet.core.domain.Usuario;
+import br.com.felipe.digitalwallet.core.domain.entity.Usuario;
 
 public interface UsuarioRepository {
 

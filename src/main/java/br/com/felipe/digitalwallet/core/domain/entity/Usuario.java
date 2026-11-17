@@ -1,4 +1,4 @@
-package br.com.felipe.digitalwallet.core.domain;
+package br.com.felipe.digitalwallet.core.domain.entity;
 
 import lombok.Getter;
 import java.time.LocalDate;
