@@ -3,7 +3,7 @@ package br.com.felipe.digitalwallet.core.application.service;
 import br.com.felipe.digitalwallet.core.application.port.out.ContaRepository;
 import br.com.felipe.digitalwallet.core.application.port.out.SenhaHasher;
 import br.com.felipe.digitalwallet.core.application.port.out.UsuarioRepository;
-import br.com.felipe.digitalwallet.core.application.comand.CadastrarUsuarioCommand;
+import br.com.felipe.digitalwallet.core.application.command.CadastrarUsuarioCommand;
 import br.com.felipe.digitalwallet.core.application.usecase.CadastrarUsuarioUseCase;
 import br.com.felipe.digitalwallet.core.domain.entity.Conta;
 import br.com.felipe.digitalwallet.core.domain.entity.Usuario;

@@ -1,4 +1,4 @@
-package br.com.felipe.digitalwallet.core.application.comand;
+package br.com.felipe.digitalwallet.core.application.command;
 
 import java.time.LocalDate;
 
