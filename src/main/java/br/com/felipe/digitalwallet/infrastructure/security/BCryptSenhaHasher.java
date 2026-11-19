@@ -17,4 +17,9 @@ public class BCryptSenhaHasher implements SenhaHasher {
     public String hash(String senha) {
         return encoder.encode(senha);
     }
+
+    @Override
+    public boolean matches(String senha, String senhaHash) {
+        return encoder.matches(senha, senhaHash);
+    }
 }

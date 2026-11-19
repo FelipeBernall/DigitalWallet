@@ -7,6 +7,8 @@ import br.com.felipe.digitalwallet.infrastructure.persistence.mapper.UsuarioPers
 import br.com.felipe.digitalwallet.infrastructure.persistence.repository.UsuarioJpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public class UsuarioPersistenceAdapter implements UsuarioRepository {
 
@@ -36,5 +38,10 @@ public class UsuarioPersistenceAdapter implements UsuarioRepository {
         return repository.existsByCpf(cpf);
     }
 
+    @Override
+    public Optional<Usuario> findByEmail(String email) {
+        return repository.findByEmail(email)
+                .map(mapper::toDomain);
+    }
 }
 

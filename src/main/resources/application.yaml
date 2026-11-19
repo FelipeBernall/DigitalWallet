@@ -18,3 +18,7 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+
+jwt:
+  secret-base64: ${JWT_SECRET_BASE64}
+  expiration-minutes: 60
