@@ -1,6 +1,7 @@
 package br.com.felipe.digitalwallet.infrastructure.presentation.exception;
 
 import br.com.felipe.digitalwallet.core.domain.exception.ConflitoException;
+import br.com.felipe.digitalwallet.core.domain.exception.ContaNaoEncontradaException;
 import br.com.felipe.digitalwallet.core.domain.exception.CredenciaisInvalidasException;
 import br.com.felipe.digitalwallet.core.domain.exception.RegraNegocioException;
 import org.springframework.http.HttpStatus;
@@ -53,6 +54,14 @@ public class ApiExceptionHandler {
             RegraNegocioException ex
     ) {
         return ResponseEntity.badRequest()
+                .body(Map.of("erro", ex.getMessage()));
+    }
+
+    @ExceptionHandler(ContaNaoEncontradaException.class)
+    public ResponseEntity<Map<String, String>> contaNaoEncontrada(
+            ContaNaoEncontradaException ex
+    ) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(Map.of("erro", ex.getMessage()));
     }
 }

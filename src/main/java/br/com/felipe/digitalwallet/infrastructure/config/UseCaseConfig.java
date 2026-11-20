@@ -1,13 +1,8 @@
 package br.com.felipe.digitalwallet.infrastructure.config;
 
-import br.com.felipe.digitalwallet.core.application.port.out.ContaRepository;
-import br.com.felipe.digitalwallet.core.application.port.out.SenhaHasher;
-import br.com.felipe.digitalwallet.core.application.port.out.TokenIssuer;
-import br.com.felipe.digitalwallet.core.application.port.out.UsuarioRepository;
-import br.com.felipe.digitalwallet.core.application.service.CadastrarUsuarioService;
-import br.com.felipe.digitalwallet.core.application.service.LoginService;
-import br.com.felipe.digitalwallet.core.application.usecase.CadastrarUsuarioUseCase;
-import br.com.felipe.digitalwallet.core.application.usecase.LoginUseCase;
+import br.com.felipe.digitalwallet.core.application.port.out.*;
+import br.com.felipe.digitalwallet.core.application.service.*;
+import br.com.felipe.digitalwallet.core.application.usecase.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -43,5 +38,40 @@ public class UseCaseConfig {
             TokenIssuer tokenIssuer
     ) {
         return new LoginService(usuarioRepository, senhaHasher, tokenIssuer);
+    }
+
+    @Bean
+    public ConsultarSaldoUseCase consultarSaldoUseCase(
+            ContaRepository contaRepository
+    ) {
+        return new ConsultarSaldoService(contaRepository);
+    }
+
+    @Bean
+    public DepositarUseCase depositarUseCase(
+            ContaRepository contaRepository,
+            TransacaoRepository transacaoRepository,
+            PlatformTransactionManager manager
+    ) {
+        var service = new DepositarService(contaRepository, transacaoRepository);
+        var transaction = new TransactionTemplate(manager);
+
+        return command -> transaction.execute(
+                status -> service.execute(command)
+        );
+    }
+
+    @Bean
+    public SacarUseCase sacarUseCase(
+            ContaRepository contaRepository,
+            TransacaoRepository transacaoRepository,
+            PlatformTransactionManager manager
+    ) {
+        var service = new SacarService(contaRepository, transacaoRepository);
+        var transaction = new TransactionTemplate(manager);
+
+        return command -> transaction.execute(
+                status -> service.execute(command)
+        );
     }
 }
