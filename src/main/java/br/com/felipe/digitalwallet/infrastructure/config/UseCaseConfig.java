@@ -74,4 +74,33 @@ public class UseCaseConfig {
                 status -> service.execute(command)
         );
     }
+
+    @Bean
+    public TransferirUseCase transferirUseCase(
+            ContaRepository contaRepository,
+            TransacaoRepository transacaoRepository,
+            PlatformTransactionManager manager
+    ) {
+        var service = new TransferirService(
+                contaRepository,
+                transacaoRepository
+        );
+
+        var transaction = new TransactionTemplate(manager);
+
+        return command -> transaction.execute(
+                status -> service.execute(command)
+        );
+    }
+
+    @Bean
+    public ConsultarExtratoUseCase consultarExtratoUseCase(
+            ContaRepository contaRepository,
+            TransacaoRepository transacaoRepository
+    ) {
+        return new ConsultarExtratoService(
+                contaRepository,
+                transacaoRepository
+        );
+    }
 }
